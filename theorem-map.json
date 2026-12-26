@@ -1,0 +1,104 @@
+[
+  {
+    "manuscript": "Theorem 1.1, separate suprema and strict operational gain",
+    "declaration": "CoherentM4Operational.operational_superadditivity",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Theorem 1.1, rate exactly .6039",
+    "declaration": "CoherentM4Operational.joint_rate_6039",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Theorem 1.1, strict witness",
+    "declaration": "CoherentM4Operational.joint_rate_strictly_above_6039",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Theorem 1.1, achievable excess over .596588",
+    "declaration": "CoherentM4Operational.strict_achievable_rate_gap",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Section 1, tensor coordinates",
+    "declaration": "CoherentM4Operational.joint_factor_coordinates",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Section 1, receiver and environment bijections",
+    "declaration": "CoherentM4Operational.receiver_environment_permutations",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Theorem 2.2, all-use coherent upper",
+    "declaration": "CoherentM4Operational.m4_all_use_coherent_upper",
+    "module": "Solution",
+    "comparator": false
+  },
+  {
+    "manuscript": "Section 3, finite weak converse for M4",
+    "declaration": "CoherentM4Operational.m4_finite_weak_converse",
+    "module": "Solution",
+    "comparator": false
+  },
+  {
+    "manuscript": "Section 3, finite weak converse for half damping",
+    "declaration": "CoherentM4Operational.half_finite_weak_converse",
+    "module": "Solution",
+    "comparator": false
+  },
+  {
+    "manuscript": "Section 3, arbitrary M4 code sequence",
+    "declaration": "CoherentM4Operational.m4_operational_upper",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Section 3, arbitrary half-damping code sequence",
+    "declaration": "CoherentM4Operational.half_operational_upper",
+    "module": "Solution",
+    "comparator": true
+  },
+  {
+    "manuscript": "Section 6, equal unconditional Bell scores",
+    "declaration": "CoherentM4Operational.same_bell_score",
+    "module": "BellBridge",
+    "comparator": false
+  },
+  {
+    "manuscript": "Section 6, isometry rates are Kraus rates",
+    "declaration": "CoherentM4Operational.isometry_rate_is_kraus",
+    "module": "BellBridge",
+    "comparator": false
+  },
+  {
+    "manuscript": "Section 6, equal product suprema",
+    "declaration": "CoherentM4Operational.productQ_eq_kraus",
+    "module": "BellBridge",
+    "comparator": false
+  },
+  {
+    "manuscript": "Theorem 1.1, strict gain using only the Kraus predicate",
+    "declaration": "CoherentM4Operational.kraus_superadditivity",
+    "module": "BellBridge",
+    "comparator": false
+  },
+  {
+    "manuscript": "Section 2.3, fixed-plane upper bound",
+    "declaration": "PlatypusV2.PlaneActualUpper.fixed_plane_coherent_upper",
+    "module": "PlatypusV2.PlaneActualUpper",
+    "comparator": false
+  },
+  {
+    "manuscript": "Appendix A, weighted dual via its flat specialization",
+    "declaration": "HeterogeneousPlatypus.plane_weighted_ensemble_dual",
+    "module": "PlatypusV2.PlaneWeightedQubit",
+    "comparator": false
+  }
+]

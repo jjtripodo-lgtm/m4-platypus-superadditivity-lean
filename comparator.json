@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoherentM4Operational.m4_operational_upper",
+    "CoherentM4Operational.half_operational_upper",
+    "CoherentM4Operational.joint_rate_6039",
+    "CoherentM4Operational.joint_rate_strictly_above_6039",
+    "CoherentM4Operational.joint_factor_coordinates",
+    "CoherentM4Operational.receiver_environment_permutations",
+    "CoherentM4Operational.strict_achievable_rate_gap",
+    "CoherentM4Operational.operational_superadditivity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

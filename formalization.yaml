@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: A zero-capacity qubit channel raises the quantum capacity of the four-dimensional platypus channel
+  description: Literal M4 Stinespring isometry with flat qutrit environment and the half-amplitude-damping
+    qubit have operational bounds .596588 and 0 respectively; their joint channel has a physical complete
+    Kraus code sequence of exact rate .6039 and some strictly greater rate. All scores are unconditioned
+    squared Bell acceptances. The formalized strict separation follows without assuming spin alignment
+    or a capacity definition through regularized coherent information.
+  authors:
+  - name: John Tripodo
+    github: jjtripodo-lgtm
+  responsible_maintainers:
+  - name: John Tripodo
+    github: jjtripodo-lgtm
+  license: Apache-2.0
+classification:
+  arxiv:
+  - quant-ph
+  - cs.IT
+  msc2020:
+  - 81P45
+  - 94A40
+sources:
+- title: A zero-capacity qubit channel raises the quantum capacity of the four-dimensional platypus channel
+  authors:
+  - John Tripodo
+  relationship: formalizes
+  type: paper
+- title: The platypus of the quantum channel zoo
+  id: arXiv:2202.08380
+  relationship: background
+- title: Generic nonadditivity of quantum capacity in simple channels
+  id: arXiv:2202.08377
+  relationship: background
+- title: Super-additivity of quantum capacity in simple channels
+  id: arXiv:2505.24661
+  relationship: background
+automation:
+  methods:
+  - method: agent
+    framework: AI-assisted research and Lean formalization
+    models: []
+    tool_setup: Lean 4.36.0; pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  notes: AI systems assisted derivation, formalization and drafting under John Tripodo's direction.
+fidelity:
+  divergences: The zero-rate option is adjoined explicitly. BellBridge identifies the two score presentations
+    and proves the product capacity equality under this convention. The exact unassisted M4 capacity and
+    optimality of the joint witness remain outside scope.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: Eight protected comparison targets in Solution. Four additional BellBridge theorems were checked
+    locally by Lean. No human referee report or registry decision is claimed.
+alignment:
+  namespace: CoherentM4Operational
+  statements:
+  - source: Theorem 1.1, operational capacity separation
+    lean: CoherentM4Operational.operational_superadditivity
+    module: Solution
+    status: proved
+  - source: M4 arbitrary-code operational converse
+    lean: CoherentM4Operational.m4_operational_upper
+    module: Solution
+    status: proved
+  - source: Half damping arbitrary-code operational converse
+    lean: CoherentM4Operational.half_operational_upper
+    module: Solution
+    status: proved
+  - source: Joint exact .6039 rate
+    lean: CoherentM4Operational.joint_rate_6039
+    module: Solution
+    status: proved
+  - source: Joint strict sub-witness rate above .6039
+    lean: CoherentM4Operational.joint_rate_strictly_above_6039
+    module: Solution
+    status: proved
+  - source: Actual tensor-factor amplitudes
+    lean: CoherentM4Operational.joint_factor_coordinates
+    module: Solution
+    status: proved
+  - source: Receiver and environment coordinate permutations
+    lean: CoherentM4Operational.receiver_environment_permutations
+    module: Solution
+    status: proved
+  - source: Exact strict operational rate excess
+    lean: CoherentM4Operational.strict_achievable_rate_gap
+    module: Solution
+    status: proved
+  - source: Literal all-use coherent upper
+    lean: CoherentM4Operational.m4_all_use_coherent_upper
+    module: Solution
+    status: proved
+  - source: Literal finite M4 weak converse
+    lean: CoherentM4Operational.m4_finite_weak_converse
+    module: Solution
+    status: proved
+  - source: Literal finite half-damping weak converse
+    lean: CoherentM4Operational.half_finite_weak_converse
+    module: Solution
+    status: proved
+  - source: Section 6, equal unconditional Bell scores
+    lean: CoherentM4Operational.same_bell_score
+    module: BellBridge
+    status: proved
+  - source: Section 6, isometry rates are Kraus rates
+    lean: CoherentM4Operational.isometry_rate_is_kraus
+    module: BellBridge
+    status: proved
+  - source: Section 6, equal product suprema
+    lean: CoherentM4Operational.productQ_eq_kraus
+    module: BellBridge
+    status: proved
+  - source: Theorem 1.1, strict gain using only the Kraus predicate
+    lean: CoherentM4Operational.kraus_superadditivity
+    module: BellBridge
+    status: proved
+formalization:
+  language: Lean 4
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842

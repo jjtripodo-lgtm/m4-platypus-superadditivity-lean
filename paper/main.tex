@@ -1,0 +1,868 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\proj}[1]{|#1\rangle\langle#1|}
+\newcommand{\HH}{\mathsf H}
+\title{A zero-capacity qubit channel raises the quantum\\capacity of the four-dimensional platypus channel}
+\author{John Tripodo}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(M_4\) be the four-dimensional platypus channel with flat qutrit
+environment, and let \(A_{1/2}\) be qubit amplitude damping at damping probability
+\(1/2\). We prove the unconditioned operational bounds
+\(Q(M_4)\le 0.596588\), \(Q(A_{1/2})=0\), and
+\(Q(M_4\otimes A_{1/2})>0.6039\) qubits per joint invocation.
+Thus their quantum capacities are strictly superadditive, with excess
+greater than \(0.007312\) qubits per use of each factor.
+The converse is uniform over all complex entangled block inputs and all
+finite trace-preserving encoders and decoders. A weighted finite exact
+projective design compresses active qutrits to planes at a certified entropy
+cost. A three-letter joint input gives a strictly larger single-use
+coherent information. Disjoint phase bins, spectral typicality and a
+complete physical decoder yield unconditioned Bell fidelity tending to one
+at every positive rate below that witness, without invoking a generic
+quantum coding theorem. We do not claim exact values for
+the four-dimensional channel or its product.
+\end{abstract}
+
+\section{The distinction between information and capacity}
+A channel with zero quantum capacity can increase the rate at which
+another channel transmits quantum information. Here a qubit channel
+helps a four-dimensional channel whose environment has dimension three.
+The obstacle is the separate capacity of the latter channel. A joint
+code must beat what that channel could do alone with entangled inputs
+across arbitrarily many uses.
+
+\paragraph{Earlier results and dimensions.}
+Write \(d\) for the environment dimension of the flat platypus channel
+\(M_{d+1}\). Leditzky, Leung, Siddhu, Smith and Smolin introduced this
+family and proved \(Q(M_{d+1})\le\log_2(1+1/\sqrt d)\)
+\cite[Theorem~4]{zoo}. For the original qutrit family, including
+\(M_3\), their comparisons with qubit erasure and amplitude-damping
+channels exhibited gains in one-use coherent information. In those
+comparisons the step to capacity relied on spin alignment
+\cite[Supplemental Material]{nonadd}. The photonic experiment
+of Guo et al.\ \cite{Guo} also concerns coherent information for \(M_3\).
+
+For \(M_{d+1}\) paired with a \(d\)-dimensional erasure channel,
+Leditzky et al.\ \cite{nonadd} proved unconditional capacity
+superadditivity for every fixed erasure probability in \((0,1)\) and
+sufficiently large \(d\). Their numerical comparison with the separate
+upper bound first certifies a gain at \(d=4\) and erasure probability
+\(1/2\), hence for \(M_5\) with a four-dimensional erasure input
+\cite[Supplemental Material, Eqs.~(85)--(87)]{nonadd}.
+
+Wu, Zhao and Ma \cite{WZM} treat generalized platypus channels with
+\(d\)-dimensional erasure and multilevel damping assistants. Their
+Theorem~3 gives an erasure criterion with largest weight at most
+\(3-2\sqrt2\) for sufficiently large \(d\). The flat \(M_4\) has
+largest weight \(1/3\) and fails that criterion. Their sharper erasure
+comparison includes \(M_5\). For flat channels their damping comparison
+in Fig.~3(c) reports a capacity gain starting at \(d=5\) (\(M_6\)),
+while the one-use comparison starts at \(d=2\). These thresholds
+describe those tests, not impossibility results. Neither comparison
+certifies a capacity gain for \(M_4\), for which their matched assistant
+would have dimension three.
+
+\paragraph{Contribution.}
+We certify strict operational capacity superadditivity for \(M_4\)
+with a \emph{two-dimensional} half-damping assistant by proving an
+all-block converse for \(M_4\) without assuming its additivity.
+The earlier heterogeneous result \cite{prior} determines the capacity
+of the original qutrit family and bounds the defect for a single
+\(M_4\) among such factors. It leaves \(Q(M_4)\) undetermined.
+
+\paragraph{Channel conventions.}
+With receiver written first, define the Stinespring isometries
+\begin{align}
+ V\ket 0&=\frac1{\sqrt3}\sum_{j=0}^2\ket j_B\ket j_E,
+ & V\ket{j+1}&=\ket3_B\ket j_E\quad(0\le j\le2),\label{eq:m4}\\
+ W\ket0&=\ket0_{B'}\ket0_{E'},
+ & W\ket1&=\frac{\ket1_{B'}\ket0_{E'}+\ket0_{B'}\ket1_{E'}}{\sqrt2}.
+ \label{eq:damp}
+\end{align}
+The receiver channels are obtained by discarding \(E,E'\), respectively.
+We call the resulting maps \(M_4\) and \(A_{1/2}\).
+A joint tick uses \(V\otimes W\), not two uses of either channel.
+An operational code of size \(K\) comprises trace-preserving completely
+positive encoder and decoder maps, tested with half of
+\(\ket{\Phi_K}=K^{-1/2}\sum_{i=1}^K\ket{ii}\).
+The success score \(F\) is the unconditional probability of the
+\(\proj{\Phi_K}\) test after encoding, channel and decoding.
+A rate is achievable if a sequence of such codes with \(F_n\to1\) has
+\(\liminf_n n^{-1}\log_2 K_n\) at least that rate. The capacity \(Q\)
+is the supremum of achievable rates.
+
+\begin{theorem}[Operational superadditivity]\label{thm:main}
+For the literal channels \eqref{eq:m4}--\eqref{eq:damp},
+\[
+ \boxed{Q(M_4\otimes A_{1/2})>
+ Q(M_4)+Q(A_{1/2})+0.007312.}
+\]
+In fact \(Q(M_4)\le596588/10^6\), \(Q(A_{1/2})=0\), and
+\(6039/10^4\) is an achievable rate for the product.
+There is also an achievable rate strictly greater than \(6039/10^4\).
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}\toprule
+Separate \(M_4\) & \(\le .596588\) & all complex inputs and all lengths\\
+Separate \(A_{1/2}\)& \(0\) & self-complementary\\
+Joint \(M_4\otimes A_{1/2}\)& \(>.6039\) & physical codes, no postselection\\
+\midrule
+Certified gain& \(>.007312\) & per joint invocation\\
+\bottomrule
+\end{tabular}
+\end{center}
+The transposition bound \(\log_2(1+1/\sqrt3)\approx0.657503\)
+exceeds our joint witness by more than \(0.05\) bits. Theorem~\ref{thm:upper}
+lowers the separate ceiling enough to reverse this comparison.
+Entropies in the proofs are in nats. Rates are in qubits per invocation.
+
+\paragraph{Conditional scale of the gain.}
+The one-use maximum \(\max_a V_3(a)/\log 2\) is approximately
+\(0.55146309\) qubits \cite[Supplemental Material, Eqs.~(51)--(53)]{nonadd},
+with \(V_3\) defined below. \emph{If} \(M_4\) were additive, the
+witness in Section~4 would give a lower bound on the excess of about
+\(0.60394036-0.55146309=0.05247727\) qubits per joint invocation.
+Additivity is unproved here, and the joint witness need not be optimal.
+The unconditional guarantee is the one in Theorem~\ref{thm:main}.
+
+\section{All-use converse: compressing active qutrits}\label{sec:upper}
+For \(n\) uses of \(M_4\), pinch each input between its inactive line
+\(\C\ket0\) and active subspace \(\C^3\).
+The environment is unchanged, while the receiver is pinched between the
+corresponding orthogonal output flags; concavity of entropy under this
+unitary average cannot decrease the coherent information.
+The inactive/active patterns form a law \(m=(m_S)_{S\subset[n]}\).
+On each active set \(S\), the environment receives an arbitrary density
+\(\sigma_S\) on its active tensor factors, and off \(S\) it receives the
+flat reset. The receiver entropy is independent of \(\sigma_S\).
+Thus the coherent-information objective becomes
+\begin{equation}
+ \mathcal I(m,\sigma)=\HH(m)+\sum_S m_S(n-|S|)\log3-S(X),
+ \quad X=\sum_S m_S\,\sigma_S\otimes(\one/3)^{S^c}.
+ \label{eq:sector}
+\end{equation}
+Here \(S(\rho)=-\Tr\rho\log\rho\), binary entropy is \(h(t)=-t\log t-(1-t)\log(1-t)\),
+and the zero terms are interpreted by continuity. The reduction does not
+assume product inputs or a product sector law. Put \(a_j=\sum_{S\ni j}m_S\)
+and
+\[
+ x=(1+2a)/3,\quad y=(1-a)/3,\qquad
+ V_3(a)=h(a)+(1-a)\log3+x\log x+2y\log y .
+\]
+It is the aligned one-site value at active mass \(a\), and it is concave
+as conditional entropy of the activation bit given the environment letter.
+
+\subsection{The finite effect law}
+Choose an exact \emph{finite weighted} ensemble of unit vectors \(v_\ell\in\C^3\),
+weights \(w_\ell\ge0\), \(\sum_\ell w_\ell=1\), such that all projective
+moments to degree \(512\) agree with Haar moments. Such an ensemble exists:
+represent the finitely many real and imaginary polynomial moments of
+the unit sphere as a continuous vector-valued map on a compact set and use
+the finite-dimensional convex hull theorem on its Haar average.
+For \(p_\ell=|\langle v_\ell,\psi\rangle|^2\) and any unit \(\psi\),
+\[
+ \sum_\ell w_\ell p_\ell^m=\frac{2}{(m+1)(m+2)}\quad(1\le m\le512).
+\]
+Indeed the squared overlap of a Haar qutrit vector with a fixed axis
+has density \(2(1-p)\) on \([0,1]\).
+In particular the positive operators
+\[
+ M_\ell=\frac32(\one-\proj{v_\ell}),\qquad \sum_\ell w_\ell M_\ell=\one
+\]
+have rank two. The POVM effects are \(w_\ell M_\ell\). No sampling approximation or asymptotic number of design
+points is used. The companion formal development constructs a finite exact
+moment law by finite radial quadrature and cyclic phases.
+
+Let \(\varphi(t)=t\log t\), with \(\varphi(0)=0\). For all pure \(\psi\) and,
+by convexity, all qutrit densities \(\rho\), we have
+\begin{equation}
+ \sum_\ell w_\ell\,\varphi(\Tr M_\ell \rho)
+ \ \le\ \delta_N:=\log(3/2)-\frac13+
+ \frac{2}{(N+1)(N+2)(N+3)},\qquad N=511.\label{eq:cost}
+\end{equation}
+To see this, bound
+\((1-p)\log(1-p)\le-\sum_{j=1}^{N}(p^j-p^{j+1})/j\),
+continuously also at \(p=1\). The moment identity gives
+\(\frac32\,\mathbb E[(p^j-p^{j+1})/j]=6/[j(j+1)(j+2)(j+3)]\).
+The sum telescopes to \(1/3-2/[(N+1)(N+2)(N+3)]\),
+while \(\mathbb E[\frac32(1-p)]=1\). This proves \eqref{eq:cost}.
+
+\subsection{One-site compression lemma}
+\begin{lemma}\label{lem:step}
+Fix a site \(j\). There is a finite randomized transformation of sector
+configurations into configurations whose active states at \(j\)
+are supported on one common plane per realized branch.
+All sector probabilities, hence the active masses at every site, are
+preserved on average, and the expected coherent information is at least
+\(\mathcal I(m,\sigma)-a_j\delta_N\).
+Previously imposed common plane restrictions at other sites survive.
+\end{lemma}
+\begin{proof}
+If \(a=a_j=0\), do nothing; any plane works.
+Otherwise write \(\rho_S\) for the site-\(j\) marginal of active sector \(S\).
+Set \(z_{\ell S}=\Tr M_\ell\rho_S\) and
+\(t_\ell=a^{-1}\sum_{S\ni j}m_Sz_{\ell S}\).
+Then \(\sum_\ell w_\ell t_\ell=1\).
+Sample branch \(\ell\) with probability \(w_\ell t_\ell\), omitting
+zero-probability branches. For \(S\ni j\) use the normalized filtered sector
+\((M_\ell^{1/2}\otimes\one)\sigma_S(M_\ell^{1/2}\otimes\one)/z_{\ell S}\)
+with weight \(m_S z_{\ell S}/t_\ell\); leave inactive sectors unchanged.
+If a filtered sector has zero mass its density is immaterial.
+This preserves every sector mass on average. It retains the same active mass
+at the sampled site and does not enlarge other sites' supports.
+
+It remains to compare environment entropy. Because the reset at \(j\) is flat,
+factor the inactive terms as \(\one\otimes B\) and stack square-root
+columns of the active positive terms in \(Z\), obtaining
+\(X=\one\otimes B+ZZ^*\).
+The new matrix is
+\(X_\ell=\one\otimes B+(A_\ell\otimes\one)ZZ^*(A_\ell\otimes\one)\),
+where \(A_\ell^2=M_\ell/t_\ell\). For \(s>0\), factor the determinant and
+apply Sylvester's identity:
+\[
+ \det(\one+sX_\ell)
+ =\det(\one\otimes(\one+sB))
+ \det\left(\one+s Z^*[(M_\ell/t_\ell)\otimes(\one+sB)^{-1}]Z\right).
+\]
+The second factor is a positive definite matrix determinant with its
+argument affine in \(M_\ell/t_\ell\).
+If \(t_\ell=0\), the corresponding \(M_\ell^{1/2}\otimes\one\)
+annihilates all positive-mass active columns of \(Z\); the corresponding
+affine contribution is zero. Therefore the mean of these arguments,
+under probabilities \(w_\ell t_\ell\), agrees exactly with the argument
+for \(X\). Concavity of log determinant gives
+\(\log\det(\one+sX)\ge\mathbb E\log\det(\one+sX_\ell)\).
+Since all states have trace one, integrate this against \(ds/s^2\)
+after subtracting the common term \(s/(1+s)\); the scalar identity
+\[
+ x-x\log x=\int_0^\infty
+ \frac{\log(1+sx)-sx/(1+s)}{s^2}\,ds
+\]
+gives \(S(X)\ge\mathbb E S(X_\ell)\), including zero eigenvalues.
+
+The receiver's linear reset term is preserved in expectation.
+The remaining entropy loss \(\HH(m)-\mathbb E\HH(m^\ell)\)
+is mutual information between the sector and the branch. Direct
+substitution gives exactly
+\[
+ \sum_{S\ni j}m_S\sum_\ell w_\ell\varphi(z_{\ell S})
+      -a\sum_\ell w_\ell\varphi(t_\ell)\le a\delta_N,
+\]
+by \eqref{eq:cost} and Jensen's inequality for \(\varphi\).
+This proves the assertion.
+\end{proof}
+
+\subsection{The terminal plane inequality}
+Iterate Lemma~\ref{lem:step}. Inside any realized terminal branch, each
+site has a fixed plane common to every positive-mass active sector.
+These planes may differ between sites and realized branches, but no
+sector in a single terminal branch gets its own separate plane.
+The following specialization of the plane argument in \cite{prior}
+bounds such a configuration by
+\(\sum_j V_3(a_j^{\rm term})\), with arbitrary correlated sector laws.
+We give the argument here.
+Decompose each inactive flat qutrit reset into its in-plane qubit
+reset of mass \(2/3\) and the perpendicular flag of mass \(1/3\).
+Conditional on the pattern of flags, the inside sites carry a
+qubit-environment sector mixture, with inactivity marginals \(\alpha_i\).
+Appendix~\ref{app:weighted} proves the weighted qubit Gibbs bound of
+\cite{prior} for arbitrary positive weights and joint sector laws. It gives
+the fixed-marginal upper bound
+\[
+ \sum_i \big[h(\alpha_i)+\alpha_i\log 2-
+             h(1-\alpha_i/2)\big].
+\]
+This is the same weighted bound with the dual weight chosen at the
+single-site stationary point \(1-\alpha_i/2\); the endpoint cases follow
+by continuity. Indeed writing
+\(b(u)=\sqrt{u(1-u)}\), the weighted bound is
+\(\HH(A)+\sum_i\alpha_i\log d_i-S(E)
+ \le \sum_i\log\max_{1/2\le u\le 1}(u+d_i b(u))\).
+Choose \(d_i=\alpha_i x_i/[(1-\alpha_i)b(x_i)]\),
+\(x_i=1-\alpha_i/2\). The flag entropy from the receiver cancels by the chain
+rule, since only inactive sites can carry the perpendicular flag.
+Apply Jensen to the concave fixed-marginal qubit value in every flag
+class. For inactivity \(p_i\) at a site the in-plane mass is \(1-p_i/3\)
+and the conditional inactivity is \((2p_i/3)/(1-p_i/3)\);
+the resulting single-site expression is exactly \(V_3(1-p_i)\).
+Thus the claimed terminal bound does not presume a product sector law,
+and no receiver is given the environment flag.
+
+Averaging over all compression steps, earlier active masses are
+martingales and \(V_3\) is concave. Hence
+\begin{equation}
+ I_c(\rho,M_4^{\otimes n})\le
+ \sum_{j=1}^n[V_3(a_j)+\delta_N a_j].
+ \label{eq:alluse}
+\end{equation}
+For the uniform ceiling in Theorem~\ref{thm:upper} the formal proof
+uses a shorter argument. Choose a positive-weight branch at each step
+on which \(\mathcal I+\delta_N\sum_{j\ {\rm processed}}a_j\) does not
+decrease. Such a branch exists by Lemma~\ref{lem:step}. The terminal
+value is at most \(\sum_j[V_3(a_j^{\rm term})+\delta_N a_j^{\rm term}]\).
+Maximizing each summand suffices for the uniform bound. Individual
+branches can change other sites' masses, so \eqref{eq:alluse} at the
+original marginals uses the averaging argument above.
+No actual channel use performs this compression; it is a converse argument.
+
+\subsection{Rational certification of the scalar ceiling}
+For \(A=e^{\delta_N}\), \(x=(1+2a)/3\), \(y=(1-a)/3\), rewrite the single-site
+entropy as a weighted sum of logarithms of \(Ax/a\) and
+\(3(xy^2)^{1/3}/(1-a)\). Jensen gives
+\[
+ V_3(a)+\delta_Na\le
+ \log\big(Ax+3(xy^2)^{1/3}\big).
+\]
+Take \(R_0=151213605/10^8\) and
+\(\bar A=1074796982/10^9\).
+The exact rational certificates are
+\[
+ A\le \bar A,\qquad (R_0-\bar A)R_0^2\ge1,\qquad
+ \log R_0< (596588/10^6)\log2 .
+\]
+The first follows by bounding
+\(\exp(1/3-2/(512\cdot513\cdot514))\) below by its nine-term Taylor sum.
+The second is rational arithmetic. The third follows from upper and lower
+bounds on the power series
+\(\log[(1+t)/(1-t)]=2\sum_{j\ge0}t^{2j+1}/(2j+1)\).
+Then AM--GM applied to \((R_0-A)x,R_0y,R_0y\) gives
+\(Ax+3(xy^2)^{1/3}\le R_0\).
+This proves the following uniform, strict entropy bound.
+\begin{theorem}\label{thm:upper}
+For every \(n\ge1\) and \emph{every} complex density \(\rho\) on
+\((\C^4)^{\otimes n}\),
+\[
+ I_c(\rho,M_4^{\otimes n})<n(596588/10^6)\log2.
+\]
+\end{theorem}
+The certificate is particularly useful because it does not require the
+optimal input or an exact all-use additivity theorem.
+
+\section{A weak operational converse without an assumed coding identity}
+\begin{lemma}\label{lem:conv}
+Suppose every input of an \(n\)-use channel has coherent information at most
+\(nC\log2\). For any finite complete Kraus encoder \(L_a\) and decoder \(D_b\)
+with code dimension \(K\) and Bell score \(F\ge1-\epsilon\),
+\(0\le\epsilon\le1/2\), one has
+\[
+ (1-2\epsilon)\log K\le nC\log2+h(\epsilon).
+\]
+\end{lemma}
+\begin{proof}
+The unconditional accepted score is the average of the normalized pure
+encoder branches, with weights \(\Tr(L_a^*L_a)/K\). Select a positive
+weight branch with at least the average score. This is solely a
+proof witness, not a measurement in the physical code.
+On this branch the predecoder state \(\omega_{RB}\) has a pure extension
+\(RBE\). Its reference marginal need not be flat. The relative entropy
+\[
+ D(\omega_{RB}\Vert \one_R/K\otimes\omega_B)
+ =\log K+S(B)-S(E)
+\]
+is at most \(\log K+nC\log2\).
+Data processing by the decoder and the binary Bell test gives a lower bound
+\(D_{\rm bin}(f\Vert K^{-2})\ge 2(1-\epsilon)\log K-h(\epsilon)\),
+since the test probability on \(\one_R/K\otimes\omega_{\rm out}\) is exactly
+\(K^{-2}\), and the accepted score on the selected branch is
+\(f\ge1-\epsilon\).
+The case \(K=1\) is immediate. Comparing the bounds proves the lemma.
+\end{proof}
+Theorem~\ref{thm:upper} and Lemma~\ref{lem:conv} imply
+\(Q(M_4)\le .596588\) under the operational definition.
+The isometry \(W\) is symmetric under exchange of receiver and environment;
+this remains true for every tensor power, so the two entropies coincide for
+every input. Apply Lemma~\ref{lem:conv} with \(C=0\) to infer
+\(Q(A_{1/2})=0\), since the trivial size-one code always exists.
+
+\section{An explicit three-letter joint witness}
+The joint input is the density
+\begin{equation}
+ \begin{aligned}
+ \rho&=\frac{535}{1000}\proj0\otimes
+       \begin{pmatrix}884/1000&0\\0&116/1000\end{pmatrix}
+       +\frac{465}{1000}\proj{\psi},\\
+ \ket\psi&=\sqrt{733/1000}\ket{1,0}
+                 +\sqrt{267/1000}\ket{2,1}.
+ \end{aligned}
+ \label{eq:witness}
+\end{equation}
+Here \(\proj0\) denotes the inactive \(M_4\) input state; the three pure
+preparations are orthonormal. Denote the receiver and environment output
+densities by \(\tau_B,\tau_E\) and their entropy difference by \(G\) (nats).
+
+Set \(a=465/1000\), \(p=116/1000\), \(s=267/1000\), \(b=(1-a)/3\),
+\(u=1-p/2\), \(v=p/2\). From the original isometries their spectra are
+particularly simple:
+\[
+ \operatorname{spec}\tau_B=(bu,bv,bu,bv,bu,bv,a(1-s/2),as/2).
+\]
+For the environment there are four diagonal eigenvalues
+\(bu+as/2,bv,bu,bv\), and two eigenvalues of
+\[
+ \begin{pmatrix}
+ bu+a(1-s)&a\sqrt{(1-s)s/2}\\
+ a\sqrt{(1-s)s/2}&bv+as/2
+ \end{pmatrix}
+\]
+in the coordinates \((0,0),(1,1)\).
+This is a literal product-channel calculation, not an optimization over
+an assumed degradable model. The environment outputs for \(\ket{0,0}\) and
+\(\ket\psi\) do not commute, although the receiver outputs are diagonal.
+
+Using rational square-root enclosures and the logarithm series above,
+one obtains the strict numerical certificate
+\begin{equation}\label{eq:G}
+ 0.6039\log2<G=S(\tau_B)-S(\tau_E)<\log2.
+\end{equation}
+The value is about \(0.60394036169237\) bits.
+An independent rational-arithmetic checker reproduces both
+\eqref{eq:G} and the scalar converse bound, with no floating-point
+decision in their strict comparisons.
+
+\section{Direct physical codes from the witness}
+We give a direct proof of the coding implication of \eqref{eq:G}.
+The ordinary quantum coding theorem \cite{Devetak} could supply an
+achievable rate from this input; instead we specify the finite-code
+construction so that the particular achievability theorem is independently
+verifiable. The phase-bin argument is an instance of the familiar
+decoupling method \cite{decoupling}, specialized to the actual three letters.
+
+\subsection{The finite average}
+Let a \(D_0\)-dimensional parent subspace have basis indexed by \(x\), and
+let \(F_{xy}\) be environment blocks of a completely positive map
+(possibly cut only for analysis). Its uniform parent-reference state is
+\(\omega=D_0^{-1}[F_{xy}]\) and \(\bar F=D_0^{-1}\sum_x F_{xx}\).
+Choose a random permutation of the basis and form \(K\) disjoint
+labelled bins of size \(L=\lfloor D_0/K\rfloor\), using the first \(N_0=KL\)
+indices. Independently attach fourth-root phases \(\zeta_x\).
+The codewords \(L^{-1/2}\sum_{x\in S_i}\zeta_x\ket x\) are always
+orthonormal. Their environment blocks with a uniform code reference are
+\[
+ O_{ij}=(KL)^{-1}\sum_{x\in S_i,\ y\in S_j}
+       \zeta_x\overline{\zeta_y}F_{xy}.
+\]
+Expanding the Frobenius square gives the exact second moment
+\begin{align}
+ \mathbb E\|O-\one_K/K\otimes\bar F\|_2^2
+ &=\frac{D_0-L}{KL D_0(D_0-1)}
+       \sum_x\|F_{xx}-\bar F\|_2^2 \notag\\
+ &\quad+\frac{N_0-1}{N_0D_0(D_0-1)}
+       \sum_{x\ne y}\|F_{xy}\|_2^2 .\label{eq:moment}
+\end{align}
+For the centered diagonal terms, assume \(D_0\ge\max(K,2)\) and use the
+single-index inclusion probability \(L/D_0\), and the pair probability
+\(L(L-1)/[D_0(D_0-1)]\).
+The off-diagonal phase average retains exactly the equal \emph{ordered}
+pair; reversal vanishes because \(\mathbb E\zeta^2=0\).
+Every other phase cross term, including diagonal--off-diagonal terms,
+vanishes. The ordered pair selection probability is
+\(N_0(N_0-1)/[D_0(D_0-1)]\), and \(N_0\ge D_0/2\).
+This proves \eqref{eq:moment} and bounds its right side by
+\(2\|\omega\|_2^2\). If all blocks are supported on an environment of
+dimension \(d_E\), the expected trace-norm discrepancy is at most
+\begin{equation}\label{eq:bin}
+ \sqrt{2K d_E\|\omega\|_2^2}.
+\end{equation}
+Also the mean code input is exactly the uniform parent density, by phase
+cancellation and uniform basis selection.
+
+\subsection{Select a large type, then remove the analytic cut}
+For every \(n\), choose a most probable multinomial type for the three
+orthogonal letters in \eqref{eq:witness}; there are at most \((n+1)^3\)
+types. Its probability is at least \((n+1)^{-3}\). Every letter probability
+is below \(1/2\), so its uniform type-space density \(\pi_T\), of rank \(D_0\),
+satisfies
+\[
+ \pi_T\preceq(n+1)^3\rho^{\otimes n},\qquad
+ D_0\ge 2^n/(n+1)^3 .
+\]
+The first inequality holds eigenvalue by eigenvalue on this type,
+since the product source is constant there.
+
+Fix \(\eta>0\). Use the usual spectral typical projectors \(P_B,P_E\) of
+\(\tau_B^{\otimes n},\tau_E^{\otimes n}\), selecting eigenvalue words
+with surprisal per use within \(\eta\) of the corresponding entropy.
+Each omitted weight is at most \(2q^n\) for some \(0\le q<1\):
+the surprisal has bounded finite alphabet on positive eigenvalues,
+and the two finite exponential-tilt bounds follow from the scalar
+moment-generating functions differentiated at zero.
+The environment typical rank is at most \(e^{n(S_E+\eta)}\),
+and the receiver typical state is bounded by
+\(e^{-n(S_B-\eta)}P_B\).
+With the actual type input the simultaneous projected mass deficit
+is consequently at most \(4(n+1)^3q^n\).
+The projectors commute as they act on separate spaces.
+
+Apply \eqref{eq:bin} to the channel cut by \(P_B\otimes P_E\), not to a
+postselected experiment. The cut parent receiver density has operator norm
+at most \((n+1)^3 e^{-n(S_B-\eta)}\) by the positive type domination
+and partial trace; its trace is at most one. The parent purification's
+reference--environment Gram matrix has the same nonzero spectrum as this
+receiver density. Therefore the mean projected discrepancy is at most
+\[
+ \sqrt{2K(n+1)^3e^{-n(G-2\eta)}}.
+\]
+The mean code projection loss equals the cut parent loss, since the mean
+code input is \(\pi_T\).
+Choose a deterministic phase-bin code for which the sum of projected
+decoupling discrepancy and individual projection loss is at most
+\[
+ t_n=\sqrt{2K(n+1)^3e^{-n(G-2\eta)}}+4(n+1)^3q^n.
+\]
+Each of the two nonnegative quantities is at most \(t_n\). Replacing the
+cut pure vector by the original, uncut output changes its density in
+trace norm by at most \(2\sqrt{t_n}\), and partial trace cannot increase
+this difference. Normalize the common cut environment target: the
+normalization cost is at most its trace deficit
+\(4(n+1)^3q^n\le t_n\). For sufficiently large \(n\) the target has
+positive trace. Hence the actual, \emph{uncut} reference--environment
+density is within trace norm \(2t_n+2\sqrt{t_n}\) of
+\(\one_K/K\otimes\tau\) for a density \(\tau\).
+No projection, branch herald or success condition occurs in the executed
+channel or code.
+
+\subsection{A complete decoder and all lengths}
+For normalized positive matrices \(A,B\), let \(X=\sqrt A-\sqrt B\).
+The positive and negative parts \(X_+,X_-\) give
+\[
+ \Tr[\mathrm{sgn}(X)(A-B)]
+ =\Tr X^2+2\Tr(X_+\sqrt B)+2\Tr(X_-\sqrt A)\ge\Tr X^2 .
+\]
+The Hermitian sign is a contraction, so the left side is at most
+\(\|A-B\|_1\); this gives the canonical purification overlap
+\(\Tr(\sqrt A\sqrt B)\ge1-\|A-B\|_1/2\).
+The equality follows by expanding \(A-B=\sqrt A\,X+X\sqrt B\)
+and using cyclicity; the inequality uses positivity.
+For the actual reference--environment state and its product target,
+align the physical receiver purification to the canonical one by
+Schmidt decomposition and finite-dimensional isometric extension,
+with a discarded ancillary register if necessary.
+The canonical product purification contains the Bell vector on the
+reference and recovered message. This alignment yields a complete CPTP
+decoder whose unconditional squared Bell fidelity is at least
+\[
+ \big(\max\{0,1-t_n-\sqrt{t_n}\}\big)^2 .
+\]
+The decoder can equivalently be written by polar decomposition and a
+complementary normalized fallback; the finite construction does not need
+access to the discarded channel environment. Output eigenbasis
+changes used for spectral projectors are conjugated back in the receiver
+decoder and cancel in the traced environment Gram.
+
+For any \(0<r<G/\log2\), choose \(\eta>0\) with \(r\log2<G-2\eta\).
+Set \(K=2^{\lfloor rn\rfloor}\). Since \(r<1\) by \eqref{eq:G},
+for all large \(n\) the selected type contains at least \(\max(K,2)\)
+basis vectors. The score \(t_n\) tends to zero, the rate tends to \(r\),
+and the encoder and decoder are complete at every sufficiently large
+length. For the finitely many smaller lengths use a literal
+one-dimensional code with a trace-preserving decoder. This supplies a
+physical code sequence for every positive sub-witness rate, including
+\(r=.6039\) exactly and an intermediate rate \(r>.6039\).
+There is no claim of a code at the witness endpoint.
+Together with Theorem~\ref{thm:upper} and Lemma~\ref{lem:conv}, this proves
+Theorem~\ref{thm:main}.
+
+\section{Scope and verification}
+The proof is self-contained with Appendix~\ref{app:weighted} given
+standard finite-dimensional facts and the hypothesis-testing integral
+for relative entropy \cite{Frenkel23,HircheTomamichel23} used there.
+We cite \cite{prior} for attribution and context only. No theorem from
+that preprint is assumed. Section~2.3 gives the terminal reduction and
+Appendix~\ref{app:weighted} proves the weighted qubit inequality it uses.
+The Lean development includes the corresponding fixed-plane argument.
+No arbitrary-dimensional strong additivity, exact regularized value of
+\(M_4\), fixed-dimensional all-helper theorem or optimality of the witness
+is asserted. In particular the earlier one-\(M_4\) near-additivity bound
+with original qubit-environment \emph{platypus} factors is independent
+and does not concern the half-damping helper here. Finite four-use additivity
+claims are not needed anywhere in the operational comparison.
+
+\paragraph{Formal proof and provenance.}
+The formal development includes independently replayed literal source
+theorems for the finite-design all-use bound,
+the native finite and asymptotic operational converses,
+the joint tensor-coordinate factorization, the finite phase-bin coding
+bound, and the physical code families at every positive sub-witness rate.
+The separate finite-design scalar upper and witness inequality are exact
+rational/logarithm certificates. The declaration
+\texttt{operational\_superadditivity} takes suprema after adjoining the
+zero rate (a size-one code). Its separate-channel condition requires
+every bound $R-s$, $s>0$, eventually, precisely the liminf convention.
+The product supremum also admits the isometric code in amplitude form.
+To see why this adds no rates, write $T$ for the channel isometry times
+the encoder, $D_j$ for the decoding Kraus operators, and $e$ for an
+environment index. Both Bell scores expand to
+\[
+ K^{-2}\sum_{e,j}\left|\sum_{i,b}(D_j)_{ib}T_{(b,e),i}\right|^2 .
+\]
+The encoder has one Kraus operator and the rate limit implies the
+liminf bound. The Lean supplement \texttt{BellBridge.lean} proves equality of the
+scores and converts each isometric rate into a complete Kraus rate.
+Its \texttt{kraus\_superadditivity} gives the strict separation using
+only the Kraus predicate and the zero-rate convention. The four
+supplementary theorems passed local kernel checking separately from
+the eight targets of the protected comparison. The joint supremum uses extended reals, so the lower bound
+requires no assumed joint converse. Verification scope is recorded
+in the accompanying theorem map.
+
+AI systems contributed substantially to mathematical reasoning,
+formalization, proof drafting and agent checks under John Tripodo's
+direction. Agent reviews and mechanical proof checks are not human
+refereeing; no human proof verification is claimed.
+
+\appendix
+\section{Weighted qubit inequality}\label{app:weighted}
+We give the flat-reset specialization of the argument in \cite{prior}
+so that the use of correlated sectors in Section~2 can be checked here.
+Let \(A\) be a random subset of active sites with law \(m_S\) and
+\(\alpha_i=\Pr(i\notin A)\). On the active qubits choose arbitrary
+joint densities \(\omega_S\), and put
+\(E=\sum_S m_S\,\omega_S\otimes(\one/2)^{S^c}\).
+For arbitrary \(d_i>0\) we prove
+\begin{equation}\label{eq:dual}
+ \HH(A)+\sum_i\alpha_i\log d_i-S(E)
+ \le\sum_i\log C_i,\qquad
+ C_i=\max_{1/2\le x\le1}\{x+d_i\sqrt{x(1-x)}\}.
+\end{equation}
+The proof uses a two-state estimate to bound an entropy derivative.
+We then integrate that derivative with a different weight at each site.
+
+\subsection{A two-state estimate}
+For positive definite \(A,B\) on \(\C^d\) (not necessarily normalized) and
+\(t>0\) define
+\[
+ C_t(A,B)=\Tr(A-tB)_+-\one_{t<1}\Tr(A-tB),\qquad
+ D(A\Vert B)=\Tr A(\log A-\log B)-\Tr A+\Tr B .
+\]
+Note \(C_t\ge0\), since \(C_t=\Tr(A-tB)_-\) for \(t<1\).
+
+\begin{lemma}[Integral representation]\label{lem:integral}
+For positive definite \(A,B\),
+\[
+ D(A\Vert B)=\int_0^\infty C_t(A,B)\frac{dt}{t},\qquad
+ D(B\Vert A)=\int_0^\infty C_t(A,B)\frac{dt}{t^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For density matrices this is the hypothesis-testing representation of relative
+entropy~\cite{Frenkel23,HircheTomamichel23}. Substitute \(t=1/\gamma\) on
+\((0,1)\) and use \(C_t(A,B)=t\,\Tr(B-A/t)_+\) there. Both formulas become
+\(D(\rho\Vert\sigma)=\int_1^\infty[\Tr(\rho-\gamma\sigma)_+/\gamma+
+\Tr(\sigma-\gamma\rho)_+/\gamma^2]\,d\gamma\) for the appropriate ordered pair.
+For general traces, adjoin a scalar block: \(A'=A\oplus(c-\Tr A)\),
+\(B'=B\oplus(c-\Tr B)\) with \(c>\max(\Tr A,\Tr B)\). Both sides are additive over
+blocks and positively homogeneous, so the identity for \((A',B')/c\) minus the
+scalar identity gives the claim. The scalar identity
+\(\alpha\log(\alpha/\beta)-\alpha+\beta=\int_0^\infty[(\alpha-t\beta)_+-
+\one_{t<1}(\alpha-t\beta)]\,dt/t\) is Taylor's formula with integral remainder
+for \(u\log u-u+1\) at \(u=1\). The second formula follows in the same way.
+\end{proof}
+
+\begin{lemma}[Classical representation]\label{lem:classical}
+Let \(A,B\) be positive definite density matrices. There is a probability measure
+\(q\) on \((0,\infty)\) with \(\int r\,dq(r)=1\) such that
+\(\Tr(\alpha A-\beta B)_+=\int(\alpha r-\beta)_+\,dq(r)\) for all
+\(\alpha,\beta\ge0\). With \(dp=r\,dq\), the classical pair \((p,q)\) satisfies
+\(J(A,B)=J(p,q)\), where \(J(A,B)=S(\frac{A+B}2)-\frac12S(A)-\frac12S(B)\) is the
+Jensen--Shannon divergence.
+\end{lemma}
+
+\begin{proof}
+The function \(g(t)=\Tr(A-tB)_+=\max_{0\le P\le\one}\Tr P(A-tB)\) is convex. It
+equals \(1-t\) near \(t=0\) and vanishes for large \(t\). Let \(q=g''\) in the
+sense of distributions. It is a positive measure with total mass
+\(-g'(0^+)=1\) and first moment \(g(0)=1\), and
+\(g(t)=\int(r-t)_+\,dq(r)\). For \(\alpha>0\),
+\(\Tr(\alpha A-\beta B)_+=\alpha g(\beta/\alpha)\), and the case \(\alpha=0\) is
+trivial. Now \(J(A,B)=\frac12D(A\Vert M)+\frac12D(B\Vert M)\) with
+\(M=(A+B)/2\). By Lemma~\ref{lem:integral} each term is an integral of positive
+parts of nonnegative-coefficient combinations \((1-t/2)A-(t/2)B\) and
+\((1-t/2)B-(t/2)A\), plus traces. For \(t>2\) the positive parts vanish. For \(t\le2\) these quantities
+are determined by \(g\), and
+\(\Tr(-X)_+=\Tr X_+-\Tr X\) handles the second family. The classical pair has the
+same \(g\).
+\end{proof}
+
+\begin{lemma}[Triangle inequality]\label{lem:triangle}
+For positive definite \(A,B,T\) and \(s>0\),
+\(C_{s^2}(A,B)\le C_s(A,T)+s\,C_s(T,B)\).
+\end{lemma}
+
+\begin{proof}
+\(A-s^2B=(A-sT)+s(T-sB)\). The positive-part trace is subadditive, and the trace
+corrections agree because \(s^2<1\iff s<1\).
+\end{proof}
+
+Let \(f(x)=h\bigl((1-\sqrt{1-4x^2})/2\bigr)\) for \(0\le x\le1/2\). With
+\(u=\sqrt{1-4x^2}\) one computes \(f'(x)=4x\operatorname{artanh}(u)/u\ge0\) and
+\(f''(x)=4(\operatorname{artanh}(u)-u)/u^3\ge0\), so \(f\) is increasing and
+convex.
+
+\begin{proposition}\label{prop:js}
+For positive definite density matrices \(A,B\),
+\[
+ J(A,B)\le\log2-f\Bigl(\tfrac12\Tr\exp\bigl(\tfrac12(\log A+\log B)\bigr)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(q,p\) be as in Lemma~\ref{lem:classical} and \(b=\int\sqrt r\,dq\le1\) (by
+Cauchy--Schwarz). The function \(\varphi(t)=(1+t)/2-\sqrt t\) has
+\(\varphi(1)=\varphi'(1)=0\) and \(\varphi''(t)=1/(4t^{3/2})\). Taylor's formula
+and Lemma~\ref{lem:classical} give
+\[
+ 1-b=\int\varphi\,dq=\int_0^\infty\frac{C_t(A,B)}{4t^{3/2}}\,dt
+ =\int_0^\infty\frac{C_{s^2}(A,B)}{2s^2}\,ds.
+\]
+For positive definite \(T\), Lemmas~\ref{lem:triangle} and~\ref{lem:integral}
+bound this by
+\[
+ \frac12\int_0^\infty C_s(A,T)\,\frac{ds}{s^2}+\frac12\int_0^\infty C_s(T,B)\,\frac{ds}{s}
+ =\frac12\bigl[D(T\Vert A)+D(T\Vert B)\bigr].
+\] Choose \(T=\exp(\frac12(\log A+\log B))\).
+Then \(\frac12[D(T\Vert A)+D(T\Vert B)]=1-\Tr T\), so \(b\ge\Tr T\).
+
+For the classical pair, the posterior probability of the first hypothesis under
+\((p+q)/2\) is \(r/(1+r)\), and \(J(p,q)=\log2-\int h(\frac{r}{1+r})\,
+d\frac{p+q}2\). Since \(1-4r/(1+r)^2=((1-r)/(1+r))^2\), we have
+\(h(\frac r{1+r})=f(\frac{\sqrt r}{1+r})\). The average of \(\frac{\sqrt
+r}{1+r}\) under \((p+q)/2\) is \(b/2\). By Jensen, convexity and monotonicity of
+\(f\), \(J(A,B)=J(p,q)\le\log2-f(b/2)\le\log2-f(\frac12\Tr T)\).
+\end{proof}
+\subsection{A budget for the entropy derivative}
+For a positive definite qubit-system density \(\rho\), write
+\(P_i H=\frac12\Tr_i H\) and \(G_i(\rho)=\Tr\exp(P_i\log\rho)\).
+The Gibbs variational principle gives
+\[
+ -\log 2-\log G_i(\rho)
+ =\min_\omega D((\one_i/2)\otimes\omega\Vert\rho)\ge0 ,
+\]
+where \(\omega\) ranges over densities on the remaining sites. We claim
+\begin{equation}\label{eq:budget}
+ S(\rho)\ge\sum_i f(G_i(\rho)).
+\end{equation}
+Induct on the number of qubits, starting with the empty system. Choose
+a Pauli axis \(U\) on site \(i\) perpendicular to the marginal Bloch
+vector. Its outcomes are equiprobable with conditional states \(\rho_\pm\).
+Writing \(K=(\log\rho+U\log\rho\,U)/2\), the entropy of the pinched
+state gives
+\[
+ S(\rho)-\tfrac12\sum_\pm S(\rho_\pm)
+ =\log2-J(\rho,U\rho U)\ge f(\tfrac12\Tr e^K).
+\]
+For an anticommuting Pauli \(V\), \((K+VKV)/2=\one_i\otimes P_i\log\rho\).
+Convexity of trace exponential thus gives \(\Tr e^K\ge2G_i(\rho)\).
+For \(j\ne i\), pinching \(i\) maps the family
+\((\one_j/2)\otimes\omega\) into itself. Data processing in the
+variational formula implies that \(G_j\) can only increase. Its
+pinched value is \(\frac12\sum_\pm G_j(\rho_\pm)\) by block diagonality.
+Induction on the two conditional states and convexity and monotonicity
+of \(f\) now give \eqref{eq:budget}.
+
+\subsection{Interpolation and sector duality}
+For each weight \(d>0\) suppress the site index. Choose \(a>0\)
+by \(d=1/\sinh a\). Substituting \(x=(1+\tanh y)/2\) and differentiating
+shows that \(y=a\) maximizes \(x+d\sqrt{x(1-x)}\), whence
+\(C=(e^a+d)/(2\cosh a)\).
+For \(0\le t<1\) put \(r=1-t,\ y=a/r,\ z=\tanh y,\ z_0=\tanh a\) and
+\[
+ L=(2\cosh y)^r,\quad w=L(z/z_0-1),\quad
+ \Phi=L+w,\quad c=(\log\Phi)',\quad g=(2\cosh y)^{-1}.
+\]
+Primes denote time derivatives except on \(f\). Here \(w\ge0\),
+\(w(0)=0\), \(\Phi(0)=2\cosh a\), and as \(t\uparrow1\),
+\(L\to e^a,\ w\to e^a(1/z_0-1)=d\).
+Since \(f(g)=\log(2\cosh y)-yz\), differentiation gives
+\[
+ (\log L)'=-f(g),\quad c=-f(g)+\frac{y(1-z^2)}{rz},\quad
+ K:=w'-cw=L(c+f(g))=\frac{f'(g)}{r g^{r-1}}.
+\]
+The last equality uses \(g^r=1/L\) and \(gf'(g)=y(1-z^2)/z\).
+The convex function \(u\mapsto f(u^{1/r})\) lies above its tangent
+at \(g^r\). Consequently \(Kx^r-f(x)\le c\) for \(0\le x\le1/2\).
+
+Given Hermitian \(H\) on all sites, let \(H_S\) be its normalized
+partial trace over the complement of \(S\). Define
+\[
+ W_S=\prod_{i\notin S}w_i,\quad T_S=(\Tr e^{H_S/r})^r,\quad
+ \rho_S=e^{H_S/r}/\Tr e^{H_S/r},\quad F=\sum_S W_ST_S.
+\]
+Differentiation gives \((\log T_S)'=-S(\rho_S)\), and
+\(P_iH_S=H_{S\setminus\{i\}}\) gives
+\(T_{S\setminus\{i\}}=T_S G_i(\rho_S)^r\) for \(i\in S\).
+Reindex each differentiated missing-site weight by adjoining its site
+to the subset. Splitting \(\sum_i c_i\) into present and missing
+sites and reindexing the latter in the same way gives
+\[
+ F'-F\sum_i c_i
+ =\sum_S W_ST_S\left[-S(\rho_S)+
+ \sum_{i\in S}\big(K_iG_i(\rho_S)^r-c_i\big)\right]\le0
+\]
+by the tangent bound and \eqref{eq:budget}. Thus \(F/\prod_i\Phi_i\)
+is nonincreasing. At zero \(F=\Tr e^H\), and at the other endpoint
+\(T_S\to e^{\lambda_{\max}(H_S)}\). Taking limits yields
+\[
+ \sum_S\left(\prod_{i\notin S}d_i\right)e^{\lambda_{\max}(H_S)}
+ \le(\Tr e^H)\prod_i C_i.
+\]
+Finally \(\Tr(EH)=\sum_S m_S\Tr(\omega_S H_S)\le
+\sum_S m_S\lambda_{\max}(H_S)\). The finite log-sum inequality
+applied to the preceding display bounds
+\(\HH(A)+\sum_i\alpha_i\log d_i+\Tr(EH)-\log\Tr e^H\)
+by \(\sum_i\log C_i\). Set \(H=\log(E+\varepsilon\one)\)
+and let \(\varepsilon\downarrow0\) to obtain \eqref{eq:dual},
+including singular densities.
+
+\begin{thebibliography}{9}
+\bibitem{zoo} F. Leditzky, D. Leung, V. Siddhu, G. Smith and J. A. Smolin,
+The platypus of the quantum channel zoo,
+\emph{IEEE Transactions on Information Theory} \textbf{69} (2023), 3825--3849.
+\href{https://arxiv.org/abs/2202.08380}{arXiv:2202.08380}.
+\bibitem{nonadd} F. Leditzky, D. Leung, V. Siddhu, G. Smith and J. A. Smolin,
+Generic nonadditivity of quantum capacity in simple channels,
+\emph{Physical Review Letters} \textbf{130} (2023), 200801.
+\href{https://arxiv.org/abs/2202.08377}{arXiv:2202.08377}.
+\bibitem{WZM} Z. Wu, Q. Zhao and Z. Ma,
+Superadditivity of quantum capacity in simple channels,
+\emph{Physical Review A} \textbf{112} (2025), 032615.
+\href{https://arxiv.org/abs/2505.24661}{arXiv:2505.24661}, Theorem~3 and Fig.~3.
+\bibitem{Guo} Y. Guo et al.,
+Experimental observation of entropic-singularity-induced nonadditive quantum communication in a qutrit platypus channel, 2026.
+\href{https://arxiv.org/abs/2605.17418}{arXiv:2605.17418}.
+\bibitem{prior} J. Tripodo, Coherent information of platypus channels:
+exact additivity and the one-qutrit-environment bound,
+Hexagon preprint \href{https://hexagonmath.org/2612.04149v2}{2612.04149v2} (2026).
+\bibitem{Devetak} I. Devetak, The private classical capacity and quantum
+capacity of a quantum channel,
+\emph{IEEE Transactions on Information Theory} \textbf{51} (2005), 44--55.
+\href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{decoupling} P. Hayden, M. Horodecki, A. Winter and J. Yard,
+A decoupling approach to the quantum capacity,
+\emph{Open Systems \& Information Dynamics} \textbf{15} (2008), 7--19.
+\href{https://arxiv.org/abs/quant-ph/0702005}{arXiv:quant-ph/0702005}.
+\bibitem{Frenkel23} P.~E. Frenkel, Integral formula for quantum relative entropy
+implies data processing inequality, \emph{Quantum} 7, 1102 (2023).
+\href{https://arxiv.org/abs/2208.12194}{arXiv:2208.12194}.
+\bibitem{HircheTomamichel23} C.~Hirche and M.~Tomamichel, Quantum R\'enyi and
+\(f\)-divergences from integral representations.
+\href{https://arxiv.org/abs/2306.12343}{arXiv:2306.12343}.
+\end{thebibliography}
+\end{document}

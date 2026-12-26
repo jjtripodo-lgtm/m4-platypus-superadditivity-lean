@@ -1,0 +1,22 @@
+module
+public import Solution
+
+#print axioms CoherentM4Operational.m4_operational_upper
+#print axioms CoherentM4Operational.half_operational_upper
+#print axioms CoherentM4Operational.joint_rate_6039
+#print axioms CoherentM4Operational.joint_rate_strictly_above_6039
+#print axioms CoherentM4Operational.joint_factor_coordinates
+#print axioms CoherentM4Operational.receiver_environment_permutations
+#print axioms CoherentM4Operational.strict_achievable_rate_gap
+#print axioms PlatypusV2.M4HalfDamping.actual_native_all_use_high_design_upper
+#print axioms PlatypusV2.M4HalfDamping.m4_physical_finite_weak_converse
+#print axioms PlatypusV2.M4HalfDamping.half_physical_finite_weak_converse
+#print axioms PlatypusV2.PhaseBins.assisted_native_finite_decoding
+#print axioms PlatypusV2.PhaseBins.assisted_native_rate_below_exact_witness
+#print axioms PlatypusV2.M4HalfDamping.actualRegularized_high_design_certificate
+#print axioms CoherentM4Operational.m4_all_use_coherent_upper
+#print axioms CoherentM4Operational.m4_finite_weak_converse
+#print axioms CoherentM4Operational.half_finite_weak_converse
+
+
+#print axioms CoherentM4Operational.operational_superadditivity
