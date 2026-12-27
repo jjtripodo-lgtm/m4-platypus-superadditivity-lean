@@ -1,5 +1,7 @@
-import Solution
+module
+public import Solution
 
+@[expose] public section
 namespace CoherentM4Operational
 open Matrix Filter Set
 open scoped BigOperators Kronecker Topology
